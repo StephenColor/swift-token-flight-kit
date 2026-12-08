@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="TokenFlightKit architecture">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#191f31"/>
+      <stop offset="1" stop-color="#141926"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="#0b0e18"/>
+  <text x="60" y="64" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#e8ecf6">How a request is served</text>
+  <text x="60" y="98" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#96a0b8">Interceptors → coalescer → transport (SPKI pins) → 401 recovery → retry → response</text>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <g fill="url(#card)" stroke="#46506e" stroke-width="1.5">
+      <rect x="60" y="150" width="250" height="120" rx="14"/>
+      <rect x="360" y="150" width="250" height="120" rx="14"/>
+      <rect x="660" y="150" width="250" height="120" rx="14"/>
+      <rect x="960" y="150" width="180" height="120" rx="14" stroke="#c8965a"/>
+      <rect x="660" y="360" width="250" height="120" rx="14"/>
+      <rect x="360" y="360" width="250" height="120" rx="14"/>
+      <rect x="60" y="360" width="250" height="120" rx="14"/>
+    </g>
+    <g fill="#e8ecf6" font-size="19" font-weight="700">
+      <text x="82" y="192">Request interceptors</text>
+      <text x="382" y="192">Coalescer</text>
+      <text x="682" y="192">Transport</text>
+      <text x="982" y="192">401 → refresh</text>
+      <text x="682" y="402">Retry policy</text>
+      <text x="382" y="402">Response decorators</text>
+      <text x="82" y="402">Caller</text>
+    </g>
+    <g fill="#96a0b8" font-size="15">
+      <text x="82" y="222">Bearer token · headers · signing</text>
+      <text x="82" y="246">RequestContext(traceID, attempt)</text>
+      <text x="382" y="222">identical GETs share one flight</text>
+      <text x="382" y="246">joins are cancellable</text>
+      <text x="682" y="222">URLSession + SPKIPinningDelegate</text>
+      <text x="682" y="246">SPKI SHA-256, enforced / reportOnly</text>
+      <text x="982" y="222">single-flight actor</text>
+      <text x="982" y="246">100 waiters · 1 call</text>
+      <text x="682" y="402">full jitter · Retry-After</text>
+      <text x="682" y="426">idempotent verbs only</text>
+      <text x="382" y="402">decode · metrics · error mapping</text>
+      <text x="82" y="402">await client.send(request)</text>
+    </g>
+  </g>
+
+  <g stroke="#7f9dd0" stroke-width="2.5" fill="none">
+    <path d="M310 210H356"/><path d="M610 210H656"/><path d="M910 210H956"/>
+    <path d="M1050 270V320H785V356"/>
+    <path d="M660 420H614"/><path d="M360 420H314"/>
+    <path d="M185 360V274"/>
+  </g>
+  <g fill="#7f9dd0">
+    <path d="M362 210l-10 5v-10z"/><path d="M662 210l-10 5v-10z"/><path d="M962 210l-10 5v-10z"/>
+    <path d="M785 362l5-10h-10z"/><path d="M608 420l10-5v10z"/><path d="M308 420l10-5v10z"/>
+    <path d="M185 268l5 10h-10z"/>
+  </g>
+
+  <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#6ea8fe">
+    <text x="60" y="560">TokenFlightCoordinator(actor)</text>
+    <text x="60" y="584" fill="#96a0b8">cached token · in-flight refresh · CredentialStore</text>
+    <text x="640" y="560">KeychainCredentialStore</text>
+    <text x="640" y="584" fill="#96a0b8">SecItem generic password · injectable KeychainEngine</text>
+    <text x="60" y="640" fill="#96a0b8">Zero dependencies · Foundation / Security / os · Swift 6 strict concurrency clean</text>
+  </g>
+</svg>

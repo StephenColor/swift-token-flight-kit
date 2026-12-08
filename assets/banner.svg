@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="TokenFlightKit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e18"/>
+      <stop offset="1" stop-color="#161b2c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea8fe"/>
+      <stop offset="1" stop-color="#aa92ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g stroke="#7a8cb6" stroke-opacity="0.12">
+    <path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200"/>
+    <path d="M60 0V300M160 0V300M260 0V300M360 0V300M460 0V300M560 0V300M660 0V300M760 0V300M860 0V300M960 0V300M1060 0V300"/>
+  </g>
+  <text x="60" y="86" font-family="Menlo, Consolas, monospace" font-size="18" fill="#6ea8fe" letter-spacing="3">SWIFT · iOS 15+</text>
+  <text x="58" y="160" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#e8ecf6">TokenFlightKit</text>
+  <text x="60" y="205" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#96a0b8">One token refresh for a hundred 401s.</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#6ea8fe">
+    <rect x="60" y="232" width="132" height="32" rx="16" fill="#152036" stroke="#6ea8fe"/>
+    <text x="126" y="253" text-anchor="middle">single flight</text>
+    <rect x="204" y="232" width="146" height="32" rx="16" fill="#152036" stroke="#6ea8fe"/>
+    <text x="277" y="253" text-anchor="middle">SPKI pinning</text>
+    <rect x="362" y="232" width="172" height="32" rx="16" fill="#152036" stroke="#6ea8fe"/>
+    <text x="448" y="253" text-anchor="middle">zero dependencies</text>
+  </g>
+  <g fill="#e2606a">
+    <!-- 100 x 401 -->
+    <g>
+      <rect x="880" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="86" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="86" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="100" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="100" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="114" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="114" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="128" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="128" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="142" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="142" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="156" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="156" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="170" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="170" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="184" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="184" width="8" height="8" rx="2" fill="#e2606a"/>
+      <rect x="880" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="894" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="908" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="922" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="936" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="950" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="964" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="978" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="992" y="198" width="8" height="8" rx="2" fill="#e2606a"/><rect x="1006" y="198" width="8" height="8" rx="2" fill="#e2606a"/>
+    </g>
+    <text x="880" y="72" font-family="Menlo, Consolas, monospace" font-size="15" fill="#e2606a">100 × 401</text>
+  </g>
+  <path d="M1040 150H1090" stroke="#6ea8fe" stroke-width="3"/>
+  <path d="M1090 150l-12-6v12z" fill="#6ea8fe"/>
+  <rect x="1104" y="126" width="80" height="48" rx="12" fill="#1e3a6e" stroke="#6ea8fe" stroke-width="2"/>
+  <text x="1144" y="156" text-anchor="middle" font-family="Menlo, monospace" font-size="15" fill="#e8ecf6">1 flight</text>
+</svg>

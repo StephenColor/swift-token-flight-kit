@@ -1,0 +1,96 @@
+![TokenFlightKit](assets/banner.svg)
+
+# TokenFlightKit
+
+**iOS 单飞 Token 刷新引擎。** 一个 actor 同时持有凭证、刷新调用和钥匙串，因此 100 个请求
+同时撞上 `401` 时只会发起 **1 次**刷新，随后全部自动重放。
+
+纯 Swift · iOS 15+ · 零第三方依赖 · 零 SwiftUI · Swift 6 严格并发零警告
+
+**[English](README.md) · [中文](README_ZH.md)**
+
+---
+
+## 它消灭的那个 bug
+
+```swift
+if response.statusCode == 401 { try await refreshToken() }
+```
+
+首页 8 个并发请求同时失败，8 个都去刷新，服务端每次刷新都轮换 refresh token，其中 7 个
+返回 `invalid_grant`——用户被莫名登出。
+
+| 场景 | TokenFlightKit |
+|---|---|
+| 100 个请求在 50 ms 内同时拿到 `401` | 1 次刷新调用，100 个请求全部重放成功 |
+| `401` 在刷新完成之后才到 | 直接复用已刷新的 token，不再发第二次 |
+| 刚签发的新 token 又被拒绝 | 抛 `refreshRejected` 并只触发一次登出回调，不进刷新风暴 |
+| 刷新进行中用户登出 | 迟到的 token 被丢弃，存储再清一次 |
+| 发起刷新的调用方被取消 | 刷新对其它等待者继续有效 |
+| 刷新失败 | 所有等待者同时拿到同一个错误，登出回调只触发一次 |
+
+![401 风暴前后对比](assets/01-storm.png)
+
+## 四大模块
+
+**`TokenFlightCoordinator`** —— actor，持有缓存 token、唯一在途刷新和凭证存储。过期驱动的
+刷新走同一条单飞路径，冷启动 token 已过期时也不会并发刷新。
+
+**`NetworkClient`** —— 异步拦截器链（带每次尝试的 `RequestContext`）、幂等去重（在途的相同
+`GET` 合并成一次传输）、`401` → 刷新 → 重放、指数退避 + Full Jitter，并遵守 `Retry-After`
+的两种写法。
+
+![请求管线](assets/05-pipeline.png)
+
+**SPKI 钉公钥** —— `base64(SHA-256(subjectPublicKeyInfo))`，同一把钥匙重新签发证书不会锁死
+App。DER 解析与 SHA-256 都在套件内实现（约 90 + 120 行），与 OpenSSL 结果和 FIPS 向量逐字节
+对齐，因此依赖仍然只有 Foundation / Security / os。
+
+![SPKI 钉公钥](assets/04-pinning.png)
+
+**`KeychainCredentialStore`** —— 一条 generic-password 记录，上面是 `CredentialStore`、
+下面是 `KeychainEngine` 两层协议，另附 `InMemoryCredentialStore` 供测试与预览。
+
+## 快速接入
+
+```swift
+import TokenFlightKit
+
+let coordinator = TokenFlightCoordinator(
+    store: KeychainCredentialStore(service: "com.example.app.credentials"),
+    refresher: HTTPTokenRefresher.oauth(
+        tokenURL: URL(string: "https://api.example.com/oauth/token")!,
+        transport: transport
+    )
+)
+
+let client = NetworkClient(
+    transport: transport,
+    coordinator: coordinator,
+    requestInterceptors: [BearerAuthInterceptor(coordinator: coordinator)]
+)
+```
+
+## 已在真实 Apple 工具链上验证
+
+套件自带测试并在 `macos-latest` 上用 `xcodebuild test` 配合
+`-strict-concurrency=complete -warnings-as-errors` 构建。最近一次实测
+[`47985595957`](https://github.com/StephenColor/swift-kits-ci/actions/runs/47985595957)
+（Xcode 26.6 / Swift 6.3.3）执行 **111 项测试，0 失败、0 条 Swift 警告**（其中 1 项模拟器钥匙串往返在
+不授予钥匙串权限的 Runner 上自行跳过）。100 并发 `401` 风暴跑在真实 `URLSession`（`URLProtocol` 桩）上，
+覆盖取消竞争，并用 `XCTMetric` 记录管线、去重与刷新扇出的实测数据：
+
+![XCTMetric 实测](assets/03-benchmarks.png)
+
+## 环境要求
+
+* iOS 15.0+ / Swift 5.9+ / Xcode 15 以上
+* 零第三方依赖（Foundation、Security、os）
+* 不含 SwiftUI，与视图层无关
+
+## 授权与购买
+
+商业授权，一次买断：
+**[Gumroad 上的 TokenFlightKit](https://stephencolor.gumroad.com/l/swift-token-flight-kit)**
+
+完整源码、测试与文档在交付包内，条款见 `LICENSE-COMMERCIAL.md`。非开源，禁止再分发源码。
