@@ -90,7 +90,18 @@ let client = NetworkClient(
 
 ## 授权与购买
 
-商业授权，一次买断：
-**[Gumroad 上的 TokenFlightKit](https://stephencolor.gumroad.com/l/swift-token-flight-kit)**
+商业授权，一次买断：**$2.90** 在
+[Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit)，或 **$15** 在
+[Codester](https://www.codester.com/items/78753/)。
 
 完整源码、测试与文档在交付包内，条款见 `LICENSE-COMMERCIAL.md`。非开源，禁止再分发源码。
+
+## 同系列另外两款
+
+三款 UIKit 套件同一套规则：纯 Swift、不用 SwiftUI、零第三方依赖，每个数字都由 `macos-latest` 上的 `XCTMetric` 实测；Gumroad 各 `$2.90`，Codester 各 `$15`：
+
+| 套件 | 是什么 | 购买 |
+| --- | --- | --- |
+| **AsyncFeedKit** | 后台 CoreText 排版、ImageIO 降采样与单飞解码池，让信息流不卡顿。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-async-feed-kit) · [Codester](https://www.codester.com/items/78752/) |
+| **TokenFlightKit** | 一个 actor 掌管 token、刷新航班与钥匙串，一百个并发 `401` 只换一次 token。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit) · [Codester](https://www.codester.com/items/78753/) |
+| **StreamTextKit** | 面向逐 token AI 文本的 TextKit 2 增量排版：一个块重解析、一次写进文本存储。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-stream-text-kit) · [Codester](https://www.codester.com/items/79097/) |
