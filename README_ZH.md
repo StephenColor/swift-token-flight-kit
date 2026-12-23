@@ -71,14 +71,18 @@ let client = NetworkClient(
 )
 ```
 
+## 带 Extension 的 App——多进程边界
+
+“单飞”保证是**按进程**的：共享 Keychain access group 共享的是存储项而不是刷新航班，App、Widget、Notification Service Extension 各自建协调器时，都可能各自刷新、把 refresh token 叠着轮换。TokenFlightKit 1.1.0 提供可选的跨进程协调：App Group 容器里覆盖整个刷新周期的 `flock`（绝不 unlink，持锁进程死亡由内核释放）、与 token 写在同一条 Keychain 记录里的 `generation`（登出墓石拒绝迟到写入）、提交后的 Darwin 通知与下次使用前重读，以及永不登出的 `.appExtension` 角色（只上报并请主 App 刷新）。客户端解决不了的是：服务端已轮换但响应丢失或进程被杀——只有服务端幂等键或短轮换宽限窗才能堵上。
+
 ## 已在真实 Apple 工具链上验证
 
-套件自带测试并在 `macos-latest` 上用 `xcodebuild test` 配合
-`-strict-concurrency=complete -warnings-as-errors` 构建。最近一次实测
-[`47985595957`](https://github.com/StephenColor/swift-kits-ci/actions/runs/47985595957)
-（Xcode 26.6 / Swift 6.3.3）执行 **111 项测试，0 失败、0 条 Swift 警告**（其中 1 项模拟器钥匙串往返在
-不授予钥匙串权限的 Runner 上自行跳过）。100 并发 `401` 风暴跑在真实 `URLSession`（`URLProtocol` 桩）上，
-覆盖取消竞争，并用 `XCTMetric` 记录管线、去重与刷新扇出的实测数据：
+套件自带测试，并在 Codemagic 的 `mac_mini_m2` Mac 上用 `xcodebuild test` 配合
+`-strict-concurrency=complete -warnings-as-errors` 构建。最近一次实测（build
+`6b2b2e0129d47bc295eb296e`，commit `60c9ffc`）在 Xcode 27.2 的 iOS 模拟器上执行
+**127 项测试，1 项跳过，0 失败、0 条 Swift 警告 / 错误**。跳过的是需要钥匙串权限的模拟器钥匙串往返
+用例（Runner 不授予该权限）。100 并发 `401` 风暴跑在真实 `URLSession`（`URLProtocol` 桩）上，覆盖取消
+竞争与 1.1.0 的跨进程协调，并用 `XCTMetric` 记录管线、去重与刷新扇出的实测数据：
 
 ![XCTMetric 实测](assets/03-benchmarks.png)
 

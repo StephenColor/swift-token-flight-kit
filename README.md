@@ -86,17 +86,33 @@ let client = NetworkClient(
 let me = try await client.sendDecoding(.get(URL(string: "https://api.example.com/me")!), as: User.self)
 ```
 
+## Apps with extensions — the multi-process boundary
+
+The single-flight guarantee is **per process**. Sharing a Keychain access group
+shares the stored item, not the flight — so an app, a widget and a notification
+service extension that each build their own coordinator can each refresh and
+rotate the refresh token on top of itself. TokenFlightKit 1.1.0 adds opt-in
+cross-process coordination: an `flock` in the App Group container held across the
+whole refresh cycle (never unlinked, released by the kernel if the holder dies),
+a `generation` committed inside the same Keychain record as the tokens (a
+sign-out tombstone rejects late writers), a Darwin notification plus a re-read
+before next use, and an `.appExtension` role that never signs out — it reports
+and asks the primary app to refresh. What no client can fix: if the server
+already rotated the token and the response was lost or the process was killed,
+only a server-side idempotency key or a short rotation grace window closes that
+gap.
+
 ## Verified on real Apple tooling
 
-The package ships with its test suite and is built on `macos-latest` with
-`xcodebuild test -enableStrictConcurrency`-equivalent settings
-(`-strict-concurrency=complete -warnings-as-errors`). The latest verified run,
-[`47985595957`](https://github.com/StephenColor/swift-kits-ci/actions/runs/47985595957)
-on Xcode 26.6 / Swift 6.3.3, executed **111 tests with 0 failures and 0 Swift
-warnings** (one simulator-keychain round trip skips itself on a runner that grants
-no keychain entitlement). The 100-concurrent-`401` storm runs over a real
-`URLSession` (`URLProtocol` stub), cancellation races are covered, and `XCTMetric`
-records the pipeline, coalescer and refresh fan-out:
+The package ships with its test suite and is built on a Codemagic `mac_mini_m2` Mac
+with `xcodebuild test` and `-strict-concurrency=complete -warnings-as-errors`. The
+latest run (build `6b2b2e0129d47bc295eb296e`, commit `60c9ffc`) executed **127 tests
+with 1 skipped, 0 failures and 0 Swift warnings / errors** on Xcode 27.2 against an
+iOS Simulator. The skipped test is the simulator-keychain round trip that needs a
+keychain entitlement the runner does not grant. The 100-concurrent-`401` storm runs
+over a real `URLSession` (`URLProtocol` stub), cancellation races are covered, and
+the 1.1.0 cross-process coordination is included. `XCTMetric` records the pipeline,
+coalescer and refresh fan-out:
 
 ![XCTMetric results](assets/03-benchmarks.png)
 
