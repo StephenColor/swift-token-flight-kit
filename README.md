@@ -125,18 +125,20 @@ coalescer and refresh fan-out:
 ## Licence and purchase
 
 Commercial licence, one-time purchase: **$2.90** on
-[Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit) or **$15** on
+[Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) or **$15** on
 [Codester](https://www.codester.com/items/78753/).
 
 Full source, tests and docs are in the archive. See `LICENSE-COMMERCIAL.md`.
 Not open source; redistribution of the source is not permitted.
 
-## The rest of the series
+## The series
 
-Three UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every number measured by `XCTMetric` on `macos-latest`, and `$2.90` each on Gumroad or `$15` on Codester:
+Five UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every number measured by `XCTMetric` on `macos-latest`, and `$2.90` each on Gumroad or `$15` on Codester:
 
 | Kit | What it is | Buy |
 | --- | --- | --- |
-| **AsyncFeedKit** | Background CoreText layout, ImageIO downsampling and a single-flight decode pool for feeds that must not hitch. | [Gumroad](https://stephencolor.gumroad.com/l/swift-async-feed-kit) · [Codester](https://www.codester.com/items/78752/) |
-| **TokenFlightKit** | One actor owns the token, the refresh flight and the keychain, so a hundred colliding `401`s cost one refresh. | [Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit) · [Codester](https://www.codester.com/items/78753/) |
-| **StreamTextKit** | Incremental TextKit 2 layout for token-by-token AI text: one block re-parsed, one write into the text storage. | [Gumroad](https://stephencolor.gumroad.com/l/swift-stream-text-kit) · [Codester](https://www.codester.com/items/79097/) |
+| **AsyncFeedKit** | Background CoreText layout, ImageIO downsampling and a single-flight decode pool for feeds that must not hitch. | [Gumroad](https://stephencolor.gumroad.com/l/swift-async-feed-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) · [Codester](https://www.codester.com/items/78752/) |
+| **TokenFlightKit** *(this kit)* | One actor owns the token, the refresh flight and the keychain, so a hundred colliding `401`s cost one refresh. | [Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) · [Codester](https://www.codester.com/items/78753/) |
+| **StreamTextKit** | Incremental TextKit 2 layout for token-by-token AI text: one block re-parsed, one write into the text storage. | [Gumroad](https://stephencolor.gumroad.com/l/swift-stream-text-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) · [Codester](https://www.codester.com/items/79097/) |
+| **SyncQueueKit** | Offline-first write queue for iOS REST apps: WAL durability, idempotent replay, coalescing, backoff and 409 conflicts. | [Gumroad](https://stephencolor.gumroad.com/l/swift-sync-queue-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) |
+| **VoiceSessionKit** | Real-time voice session engine for iOS: session state machine, barge-in policies, zero-allocation PCM ring buffer, vDSP spectrum, energy VAD and UIKit controls. | [Gumroad](https://stephencolor.gumroad.com/l/swift-voice-session-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit) |
