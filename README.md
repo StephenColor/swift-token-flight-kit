@@ -122,6 +122,35 @@ coalescer and refresh fan-out:
 * Zero third-party dependencies (`Foundation`, `Security`, `os`)
 * No SwiftUI — the kit is view-layer agnostic
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 127 XCTest cases: 126 passed, 1 skipped, 0 failing.** Codemagic `mac_mini_m2`, Xcode 27.2, iOS Simulator, build `6b2b2e0129d47bc295eb296e` (commit `60c9ffc`), strict concurrency + warnings as errors — 0 Swift warnings. The one skipped test is the simulator-Keychain round trip, which needs an entitlement the CI runner does not grant.
+- **Real bugs found after the suite was green: 7** — concurrency · retry · packaging.
+- **From the bug log (quoted from the audit record):**
+
+> RetryPolicy did not clamp a negative maxDelay; a cancelled caller blocked for 2.02 s against a 0.2 s budget; ensureLoaded() flagged success before the store read returned; and .unsafeFlags in Package.swift broke every dependent build.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 2,133 tests and 45 real bugs across the ten Swift/UIKit kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** It contains README, licence, diagrams and screenshots; the full Swift package source (26 library files), the 127-test XCTest suite (12 test files) and `Examples/TokenFlightDemo` ship in the paid ZIP. No `.swift` files live here.
+- **Stack and requirements:** iOS 15.0+, Swift 5.9+, Xcode 15+; Foundation, Security and `os` only — no third-party dependencies, no SwiftUI, and no assumption about your view layer.
+- **Single-flight is per process by default.** Sharing a Keychain access group shares the stored item, not the flight; opt in to `crossProcess` coordination (App Group `flock`, a generation record, a Darwin notification) for an app plus its extensions.
+- **Some gaps only the server can close:** if the server already rotated the refresh token and the response was lost or the process was killed before committing, no client-side lock can recover it — that needs a server-side idempotency key or a short rotation grace window.
+- **Not an OAuth login UI or an auth server:** you supply the token endpoint, the certificate pins for SPKI pinning and the `onSessionExpire` hook. The demo is built, installed and launched on the iOS Simulator in CI.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the Swift package source (26 library files), the 127-test XCTest suite (12 test files), `Examples/TokenFlightDemo` (8 Swift sources, its own Xcode project), the English + Chinese README, `CHANGELOG.md` and the commercial licence. This repository shows the README, diagrams and screenshots — there is no source code here.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: use the software in unlimited applications you own, operate, or build as work-for-hire for a client; modification and closed-source distribution allowed. Reselling or redistributing the source is not allowed. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Swift/UIKit kits for **$19.90** in the [Swift/UIKit 10-in-1 Bundle](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-token-flight-kit-bundle) (vs $29.00 individually · save $9.10 / 31% · 2,133 tests: 2,130 passed, 3 skipped, 0 failures, 0 warnings · 30-day refund).
+
 ## Licence and purchase
 
 Commercial licence, one-time purchase: **$2.90** on
@@ -133,7 +162,7 @@ Not open source; redistribution of the source is not permitted.
 
 ## The series
 
-Ten UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every number measured by `XCTMetric` on `macos-latest`, `$2.90` each on Gumroad, the first three also on Codester at `$15`:
+Ten UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every number measured by `XCTMetric` on Codemagic `mac_mini_m2`, `$2.90` each on Gumroad, the first three also on Codester at `$15`:
 
 | Kit | What it is | Buy |
 | --- | --- | --- |
